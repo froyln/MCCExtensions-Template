@@ -31,17 +31,17 @@ tasks.withType(JavaCompile).configureEach {
 processResources {
     filesMatching('mccextension.json') {
         expand(
-            id: property('extensionId'),
-            name: property('extensionName'),
-            version: property('extensionVersion'),
-            description: property('extensionDescription'),
-            author: property('extensionAuthor')
+            id: project.property('extensionId'),
+            name: project.property('extensionName'),
+            version: project.property('extensionVersion'),
+            description: project.property('extensionDescription'),
+            author: project.property('extensionAuthor')
         )
     }
 }
 
 jar {
-    archiveBaseName.set(property('extensionId').toString())
+    archiveBaseName.set(project.property('extensionId').toString())
 }
 
 test {
