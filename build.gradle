@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'dev.mccextensions.extension' version '1.0.0'
+}
+
+group = property('extensionGroup')
+version = property('extensionVersion')
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+repositories {
+    mavenLocal()
+    maven { url 'https://jitpack.io' }
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly "com.github.froyln.MCCExtensions:mccextensions-api:${property('mccextensionsVersion')}"
+    testImplementation "com.github.froyln.MCCExtensions:mccextensions-testkit:${property('mccextensionsVersion')}"
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    filesMatching('mccextension.json') {
+        expand(
+            id: property('extensionId'),
+            name: property('extensionName'),
+            version: property('extensionVersion'),
+            description: property('extensionDescription'),
+            author: property('extensionAuthor')
+        )
+    }
+}
+
+jar {
+    archiveBaseName.set(property('extensionId').toString())
+}
+
+test {
+    useJUnit()
+}
+
+check.dependsOn tasks.named('verifyExtensionJar')
