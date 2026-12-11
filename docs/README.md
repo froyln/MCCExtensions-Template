@@ -9,7 +9,7 @@
 5. `MyExtensionConfig.java` — store operator secrets or non-Carpet settings in `mccextensions/config/<id>.properties` (or YAML).
 6. `MyExtensionTest.java` — add fast offline unit tests using `MockServerHarness` (`mccextensions-testkit`).
 
-## Publishing to `MCCExtensions-Catalogue`
+## Publishing Releases
 
-1. Tag a release (`git tag v1.0.0 && git push --tags`) to build and upload the verified JAR and `.sha256` file via GitHub Actions.
-2. Submit a pull request adding `extensions/<your-id>/meta.json` to [`froyln/MCCExtensions-Catalogue`](https://github.com/froyln/MCCExtensions-Catalogue).
+1. Tag a release (`git tag v1.0.0 && git push --tags`) to build and upload the verified Java 8 `.jar` and `.sha256` file via GitHub Actions.
+2. Operators install the extension by copying the release `.jar` into `mccextensions/extensions/` and restarting the server.
